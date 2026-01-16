@@ -1,0 +1,80 @@
+---
+title: Search Tokens
+description: Search for tokens by address, name, or symbol
+api: GET /api/v1/tokens/search
+---
+
+# Search Tokens
+
+Search for tokens by address, name, or symbol. Supports partial matching.
+
+## Endpoint
+
+```
+GET /api/v1/tokens/search
+```
+
+## Query Parameters
+
+<ParamField query="q" type="string" required>
+  Search query for token address, name, or symbol. Supports partial matching.
+</ParamField>
+
+<ParamField query="userAddress" type="string">
+  User wallet address. If provided, returns token balances for the user.
+</ParamField>
+
+## Response
+
+<ResponseField name="success" type="boolean">
+  Flag indicating whether the request was successful
+</ResponseField>
+
+<ResponseField name="result.tokens" type="object">
+  Object with chain IDs as keys and arrays of matching tokens as values
+</ResponseField>
+
+## Example Request
+
+```bash
+curl --location 'https://public-backend.bungee.exchange/api/v1/tokens/search?q=ETH'
+```
+
+## Example Response
+
+```json
+{
+  "success": true,
+  "statusCode": 200,
+  "result": {
+    "tokens": {
+      "1": [
+        {
+          "chainId": 1,
+          "address": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "name": "Ether",
+          "symbol": "ETH",
+          "decimals": 18,
+          "logoURI": "https://assets.coingecko.com/coins/images/279/large/ethereum.png",
+          "isVerified": true,
+          "balance": "0",
+          "balanceInUsd": 0
+        }
+      ],
+      "10": [
+        {
+          "chainId": 10,
+          "address": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "name": "Ether",
+          "symbol": "ETH",
+          "decimals": 18,
+          "logoURI": "https://assets.coingecko.com/coins/images/279/large/ethereum.png",
+          "isVerified": true,
+          "balance": "0",
+          "balanceInUsd": 0
+        }
+      ]
+    }
+  }
+}
+```

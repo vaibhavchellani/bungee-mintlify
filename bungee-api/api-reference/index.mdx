@@ -1,114 +1,106 @@
 ---
-title: API Reference
-description: Complete API reference for Bungee protocol
+title: Get API Access
+description: API endpoints, authentication, and integration types for Bungee
 ---
 
-# API Reference
+# Get API Access
 
-The Bungee API provides comprehensive endpoints for cross-chain swaps and transfers. This reference covers all available endpoints, their parameters, and response formats.
+The Bungee API provides endpoints for integrating swaps into your application.
 
-## Base URL
+## Integration Types & Endpoints
 
+We support three types of API integrations, each with different endpoints, authentication methods, and rate limits:
+
+1. **Public Sandbox** — For quick testing and development (no authentication required)
+2. **Dedicated Backend** — For server-to-server integrations (API key authentication)
+3. **Frontend / Direct** — For frontend, dApp, or mobile integrations (domain/IP whitelist)
+
+For production use, [request API access here](https://forms.gle/z3q5RdXjouuXR85k9). Once you receive your API key, include it as `x-api-key` in the request header when making calls to the dedicated backend endpoint. You will also receive an affiliate ID for tracking purposes—include it as `affiliate` in the request header.
+
+## Public Sandbox — For Testing Only
+
+- **Endpoint:** `https://public-backend.bungee.exchange/`
+- **Who this is for:** Developers or teams who want to quickly try out APIs without setup.
+- **Key facts:**
+  - No authentication or whitelisting
+  - Very limited RPS (shared/public)
+  - Not suitable for production
+
+## Dedicated Backend Integrators
+
+- **Endpoint:** `https://dedicated-backend.bungee.exchange/`
+- **Who this is for:** Projects that run their own backend servers and call our APIs server-to-server (typically a single IP or small range).
+- **Key facts:**
+  - Auth: API key via `x-api-key`
+  - Default 20 RPS (extendable)
+  - Limits enforced at the API key level
+
+### Example request
+
+```bash
+curl --location 'https://dedicated-backend.bungee.exchange/api/v1/supported-chains' \
+  --header 'x-api-key: [YOUR-API-KEY]' \
+  --header 'affiliate: [YOUR-AFFILIATE-ID]'
 ```
-https://public-backend.bungee.exchange
-```
 
-## Authentication
+<Warning>
+**Security Recommendation:** For production use, we strongly recommend routing API calls through your backend to keep your API key secure. Exposing the key in frontend code allows anyone to extract it, which can lead to exhausted rate limits or unexpected costs.
+</Warning>
 
-The Bungee API is open and does not require authentication for most endpoints. However, for production usage and higher rate limits, we recommend requesting a dedicated API key.
+If your frontend must call the API directly, please contact us to enable your allowed origin(s).
 
-To request API access, reach out to us on [Discord](https://discord.gg/DrvfYq6fvc).
+## Frontend / Direct Integrators
 
-## OpenAPI Specification
+- **Endpoint:** `https://backend.bungee.exchange/`
+- **Who this is for:** Projects that call Bungee APIs directly from their frontend, apps, or mobile clients.
+- **Key facts:**
+  - Auth: Domain/IP whitelist (no API key)
+  - Default 100 RPM per IP
+  - Limits enforced at the IP level
 
-The complete OpenAPI specification is available at:
+## Comparison Table
 
-```
-https://public-backend.bungee.exchange/swagger-json
-```
+| Integrator Type | Endpoint | Authentication | Rate Limit | Use Case |
+|-----------------|----------|----------------|------------|----------|
+| Sandbox (Public) | `https://public-backend.bungee.exchange/` | None | Very Limited | Testing only |
+| Dedicated Backend | `https://dedicated-backend.bungee.exchange/` | API Key | 20 RPS (extendable) | Production backends |
+| Frontend / Direct | `https://backend.bungee.exchange/` | Whitelisted Domains | 100 RPM | Frontends, dApps, wallets |
 
-You can use this spec with tools like Postman or Swagger UI to explore the API interactively.
+## Available Endpoints
 
-## Core Endpoints
+| Endpoint | Description |
+|----------|-------------|
+| [`/api/v1/supported-chains`](/bungee-api/api-reference/supported-chains) | Get a list of supported chains |
+| [`/api/v1/tokens/list`](/bungee-api/api-reference/token-list) | Get a list of available tokens |
+| [`/api/v1/tokens/search`](/bungee-api/api-reference/token-search) | Search for specific tokens |
+| [`/api/v1/bungee/quote`](/bungee-api/api-reference/quote) | Get pricing information for swaps |
+| [`/api/v1/bungee/submit`](/bungee-api/api-reference/submit) | Submit swap requests |
+| [`/api/v1/bungee/build-tx`](/bungee-api/api-reference/build-tx) | Build transaction data for Bungee Manual |
+| [`/api/v1/bungee/status`](/bungee-api/api-reference/status) | Check the status of submitted requests |
 
-### Quote
+## Server Request ID
 
-**GET** `/api/v1/bungee/quote`
+All responses include a `server-req-id` header that can be used for debugging purposes when contacting support. When encountering any errors or unexpected behavior:
 
-Get a quote for a cross-chain swap. Returns pricing information, available routes, and transaction data.
+1. Always capture and log this ID along with the error details
+2. Include this ID when reporting issues to the Bungee team
+3. Add the ID to any error messages shown to users to facilitate troubleshooting
 
-### Submit
+```javascript
+async function getQuote(params) {
+  const url = `${BUNGEE_API_BASE_URL}/api/v1/bungee/quote`;
+  const queryParams = new URLSearchParams(params);
+  const queryUrl = `${url}?${queryParams}`;
+  const response = await fetch(queryUrl);
+  const data = await response.json();
+  const serverReqId = response.headers.get("server-req-id");
 
-**POST** `/api/v1/bungee/submit`
+  if (!data.success) {
+    throw new Error(
+      `Quote error: ${data.statusCode}: ${data.message}. server-req-id: ${serverReqId}`
+    );
+  }
 
-Submit a signed Permit2 request for execution (Bungee Auto ERC20 only).
-
-### Build Transaction
-
-**GET** `/api/v1/bungee/build-tx`
-
-Build transaction data for a selected manual route.
-
-### Status
-
-**GET** `/api/v1/bungee/status`
-
-Check the status of a submitted request or transaction.
-
-## Token Endpoints
-
-### Token List
-
-**GET** `/api/v1/tokens/list`
-
-Get a list of available tokens, optionally filtered by chain.
-
-### Token Search
-
-**GET** `/api/v1/tokens/search`
-
-Search for a specific token by address, name, or symbol.
-
-## Response Format
-
-All API responses follow a consistent format:
-
-```json
-{
-  "success": true,
-  "result": { ... }
+  return data.result;
 }
 ```
-
-Error responses include:
-
-```json
-{
-  "success": false,
-  "statusCode": 400,
-  "message": "Error description"
-}
-```
-
-## Rate Limits
-
-The public API has rate limits to ensure fair usage. For higher limits, request a dedicated API key.
-
-## Integration Guides
-
-For step-by-step integration instructions, see our [Integration Guides](/bungee-api/integration-guides).
-
-<CardGroup cols={2}>
-  <Card title="Auto with Permit2" icon="signature" href="/bungee-api/integration-guides/auto-erc20-permit2">
-    ERC20 swaps with gasless approvals
-  </Card>
-  <Card title="Auto Onchain" icon="file-contract" href="/bungee-api/integration-guides/auto-onchain-requests">
-    Native token and onchain requests
-  </Card>
-  <Card title="Manual Routes" icon="sliders" href="/bungee-api/integration-guides/manual">
-    Manual route selection
-  </Card>
-  <Card title="Check Status" icon="clock" href="/bungee-api/integration-guides/check-status">
-    Monitor request status
-  </Card>
-</CardGroup>

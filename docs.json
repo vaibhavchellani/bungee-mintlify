@@ -107,7 +107,14 @@
           {
             "group": "API Reference",
             "pages": [
-              "bungee-api/api-reference/index"
+              "bungee-api/api-reference/index",
+              "bungee-api/api-reference/supported-chains",
+              "bungee-api/api-reference/token-list",
+              "bungee-api/api-reference/token-search",
+              "bungee-api/api-reference/quote",
+              "bungee-api/api-reference/submit",
+              "bungee-api/api-reference/build-tx",
+              "bungee-api/api-reference/status"
             ]
           },
           {

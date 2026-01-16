@@ -1,0 +1,197 @@
+---
+title: Get Request Status
+description: Check the status of a submitted request or transaction
+api: GET /api/v1/bungee/status
+---
+
+# Get Request Status
+
+Check the status of a submitted request or transaction. Use either `requestHash` (for Bungee Auto) or `txHash` (for Bungee Manual).
+
+## Endpoint
+
+```
+GET /api/v1/bungee/status
+```
+
+## Query Parameters
+
+<ParamField query="requestHash" type="string">
+  Request hash from Bungee Auto submit response. Either `requestHash` or `txHash` is required.
+</ParamField>
+
+<ParamField query="txHash" type="string">
+  Source transaction hash. Either `requestHash` or `txHash` is required.
+</ParamField>
+
+## Response
+
+<ResponseField name="success" type="boolean">
+  Flag indicating whether the request was successful
+</ResponseField>
+
+<ResponseField name="result" type="array">
+  Array of status objects (usually contains one item)
+
+  <Expandable title="Status object properties">
+    <ResponseField name="hash" type="string">
+      Bungee request/transaction hash
+    </ResponseField>
+    <ResponseField name="bungeeStatusCode" type="number">
+      Status code: `0` (PENDING), `1` (ASSIGNED), `2` (EXTRACTED), `3` (FULFILLED), `4` (SETTLED), `5` (EXPIRED), `6` (CANCELLED), `7` (REFUNDED)
+    </ResponseField>
+    <ResponseField name="originData" type="object">
+      Origin chain data
+      <Expandable title="originData properties">
+        <ResponseField name="input" type="array">
+          Input tokens with amounts and USD values
+        </ResponseField>
+        <ResponseField name="originChainId" type="number">
+          Origin chain ID
+        </ResponseField>
+        <ResponseField name="txHash" type="string">
+          Source transaction hash (null if not yet executed)
+        </ResponseField>
+        <ResponseField name="status" type="string">
+          Origin status: `PENDING`, `COMPLETED`
+        </ResponseField>
+        <ResponseField name="userAddress" type="string">
+          User address
+        </ResponseField>
+        <ResponseField name="timestamp" type="number">
+          Timestamp of the transaction
+        </ResponseField>
+      </Expandable>
+    </ResponseField>
+    <ResponseField name="destinationData" type="object">
+      Destination chain data
+      <Expandable title="destinationData properties">
+        <ResponseField name="output" type="array">
+          Output tokens with amounts and USD values
+        </ResponseField>
+        <ResponseField name="destinationChainId" type="number">
+          Destination chain ID
+        </ResponseField>
+        <ResponseField name="txHash" type="string">
+          Destination transaction hash (null if not yet fulfilled)
+        </ResponseField>
+        <ResponseField name="status" type="string">
+          Destination status: `PENDING`, `COMPLETED`
+        </ResponseField>
+        <ResponseField name="receiverAddress" type="string">
+          Receiver address
+        </ResponseField>
+      </Expandable>
+    </ResponseField>
+    <ResponseField name="routeDetails" type="object">
+      Route name and logo
+    </ResponseField>
+    <ResponseField name="refund" type="object">
+      Refund data if transaction was refunded (null otherwise)
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+## Status Codes
+
+| Code | Status | Description |
+|------|--------|-------------|
+| 0 | PENDING | Request submitted, waiting for processing |
+| 1 | ASSIGNED | Request assigned to a solver |
+| 2 | EXTRACTED | Funds extracted from source chain |
+| 3 | FULFILLED | Funds delivered on destination chain |
+| 4 | SETTLED | Transaction fully settled |
+| 5 | EXPIRED | Request expired |
+| 6 | CANCELLED | Request cancelled |
+| 7 | REFUNDED | Funds refunded to user |
+
+## Example Request
+
+```bash
+curl --location 'https://public-backend.bungee.exchange/api/v1/bungee/status?requestHash=0xd65300d945429398ccc5e4c496e27eb628b151f20d6ea402fa37b73e4ac4a68d'
+```
+
+## Example Response
+
+```json
+{
+  "success": true,
+  "statusCode": 200,
+  "result": [
+    {
+      "hash": "0x72e9af4b1cb5241aca7c2bc7bd3b3c96fc89cf1c2d11fc3918d88c17df0245ed",
+      "bungeeStatusCode": 4,
+      "originData": {
+        "input": [
+          {
+            "token": {
+              "chainId": 42161,
+              "address": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+              "name": "USD Coin",
+              "symbol": "USDC",
+              "decimals": 6
+            },
+            "amount": "10000000",
+            "priceInUsd": 1,
+            "valueInUsd": 10
+          }
+        ],
+        "originChainId": 42161,
+        "txHash": "0xbd7c134d35b6582ddc0a3ae1c8b27db03cd785f4c8e3318eb3566aebcf850784",
+        "status": "COMPLETED",
+        "userAddress": "0xBbe2c47dD59Ebc27204eB3437605b8c86F054a69",
+        "timestamp": 1714550400
+      },
+      "destinationData": {
+        "output": [
+          {
+            "token": {
+              "chainId": 10,
+              "address": "0x0b2c639c533813f4aa9d7837caf62653d097ff85",
+              "name": "USD Coin",
+              "symbol": "USDC",
+              "decimals": 6
+            },
+            "amount": "9852448",
+            "minAmountOut": "9852448",
+            "priceInUsd": 1,
+            "valueInUsd": 9.852448
+          }
+        ],
+        "txHash": "0xd2aef7a3427406b77d359ef27fa53bab86c544d1121ea2f6b4003599ae4a542e",
+        "destinationChainId": 10,
+        "receiverAddress": "0xBbe2c47dD59Ebc27204eB3437605b8c86F054a69",
+        "status": "COMPLETED",
+        "timestamp": 1714550460
+      },
+      "routeDetails": {
+        "name": "bungee-protocol",
+        "logoURI": "https://www.socketscan.io/new-bungee-icon.svg"
+      },
+      "refund": null
+    }
+  ]
+}
+```
+
+## Polling Recommendation
+
+For tracking request status, we recommend polling this endpoint every 5-10 seconds until the status reaches a terminal state (`SETTLED`, `EXPIRED`, `CANCELLED`, or `REFUNDED`).
+
+```javascript
+async function pollStatus(requestHash) {
+  while (true) {
+    const response = await fetch(
+      `https://public-backend.bungee.exchange/api/v1/bungee/status?requestHash=${requestHash}`
+    );
+    const data = await response.json();
+    const status = data.result[0].bungeeStatusCode;
+
+    if ([4, 5, 6, 7].includes(status)) {
+      return data.result[0]; // Terminal state reached
+    }
+
+    await new Promise(resolve => setTimeout(resolve, 5000)); // Wait 5 seconds
+  }
+}
+```

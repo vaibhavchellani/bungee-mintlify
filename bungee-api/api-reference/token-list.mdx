@@ -1,0 +1,118 @@
+---
+title: Get Token List
+description: Get a list of available tokens by chain
+api: GET /api/v1/tokens/list
+---
+
+# Get Token List
+
+Returns a list of tokens organized by chain. This is not a complete list of supported tokens - use the search endpoint for specific tokens.
+
+## Endpoint
+
+```
+GET /api/v1/tokens/list
+```
+
+## Query Parameters
+
+<ParamField query="userAddress" type="string">
+  User wallet address. If provided, returns token balances for the user.
+</ParamField>
+
+<ParamField query="chainIds" type="string">
+  Comma-separated chain IDs to filter tokens (e.g., `"1,10,42161"`)
+</ParamField>
+
+<ParamField query="list" type="string" default="trending">
+  List type: `"full"` or `"trending"`
+</ParamField>
+
+## Response
+
+<ResponseField name="success" type="boolean">
+  Flag indicating whether the request was successful
+</ResponseField>
+
+<ResponseField name="result.tokens" type="object">
+  Object with chain IDs as keys and arrays of tokens as values
+
+  <Expandable title="Token object properties">
+    <ResponseField name="chainId" type="number">
+      Chain ID of the token
+    </ResponseField>
+    <ResponseField name="address" type="string">
+      Token contract address
+    </ResponseField>
+    <ResponseField name="name" type="string">
+      Token name
+    </ResponseField>
+    <ResponseField name="symbol" type="string">
+      Token symbol
+    </ResponseField>
+    <ResponseField name="decimals" type="number">
+      Token decimals
+    </ResponseField>
+    <ResponseField name="logoURI" type="string">
+      Token logo URL
+    </ResponseField>
+    <ResponseField name="isVerified" type="boolean">
+      Whether the token is verified
+    </ResponseField>
+    <ResponseField name="balance" type="string">
+      User balance in wei (if userAddress provided)
+    </ResponseField>
+    <ResponseField name="balanceInUsd" type="number">
+      User balance value in USD (if userAddress provided)
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+## Example Request
+
+```bash
+curl --location 'https://public-backend.bungee.exchange/api/v1/tokens/list?chainIds=137,56&list=trending'
+```
+
+## Example Response
+
+```json
+{
+  "success": true,
+  "statusCode": 200,
+  "result": {
+    "tokens": {
+      "56": [
+        {
+          "chainId": 56,
+          "address": "0x007ea5c0ea75a8df45d288a4debdd5bb633f9e56",
+          "name": "CanYaCoin",
+          "symbol": "CAN",
+          "decimals": 18,
+          "logoURI": null,
+          "tags": [],
+          "isShortListed": true,
+          "balance": "0",
+          "balanceInUsd": 0,
+          "isVerified": false
+        }
+      ],
+      "137": [
+        {
+          "chainId": 137,
+          "address": "0x0266f4f08d82372cf0fcbccc0ff74309089c74d1",
+          "name": "Rocket Pool ETH",
+          "symbol": "RETH",
+          "decimals": 18,
+          "logoURI": "https://assets.coingecko.com/coins/images/20764/large/reth.png",
+          "tags": [],
+          "isShortListed": true,
+          "balance": "0",
+          "balanceInUsd": 0,
+          "isVerified": true
+        }
+      ]
+    }
+  }
+}
+```

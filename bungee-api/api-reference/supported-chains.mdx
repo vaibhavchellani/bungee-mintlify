@@ -1,0 +1,106 @@
+---
+title: Get Supported Chains
+description: Retrieve all supported chains and their details
+api: GET /api/v1/supported-chains
+---
+
+# Get Supported Chains
+
+Retrieve all supported chains and their details including chain ID, name, native currency, supported DEXes and bridges.
+
+## Endpoint
+
+```
+GET /api/v1/supported-chains
+```
+
+## Request
+
+No parameters required.
+
+## Response
+
+<ResponseField name="success" type="boolean">
+  Flag indicating whether the request was successful
+</ResponseField>
+
+<ResponseField name="statusCode" type="number">
+  HTTP status code
+</ResponseField>
+
+<ResponseField name="result" type="array">
+  Array of chain details
+
+  <Expandable title="Chain object properties">
+    <ResponseField name="chainId" type="number">
+      Chain ID (e.g., `10` for Optimism)
+    </ResponseField>
+    <ResponseField name="name" type="string">
+      Chain name (e.g., `"Optimism"`)
+    </ResponseField>
+    <ResponseField name="icon" type="string">
+      URL for chain icon
+    </ResponseField>
+    <ResponseField name="currency" type="object">
+      Native currency details including address, name, symbol, decimals
+    </ResponseField>
+    <ResponseField name="explorers" type="array">
+      List of block explorer URLs
+    </ResponseField>
+    <ResponseField name="sendingEnabled" type="boolean">
+      Whether sending tokens from this chain is supported
+    </ResponseField>
+    <ResponseField name="receivingEnabled" type="boolean">
+      Whether receiving tokens to this chain is supported
+    </ResponseField>
+    <ResponseField name="isAutoEnabled" type="boolean">
+      Whether Bungee Auto mode is enabled
+    </ResponseField>
+    <ResponseField name="isManualEnabled" type="boolean">
+      Whether Bungee Manual mode is enabled
+    </ResponseField>
+    <ResponseField name="dexes" type="array">
+      List of supported DEXes (e.g., `["uniswapV3", "oneinch"]`)
+    </ResponseField>
+    <ResponseField name="bridges" type="array">
+      List of supported bridges (e.g., `["across", "stargate-v2"]`)
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+## Example Request
+
+```bash
+curl --location 'https://public-backend.bungee.exchange/api/v1/supported-chains'
+```
+
+## Example Response
+
+```json
+{
+  "success": true,
+  "statusCode": 200,
+  "result": [
+    {
+      "chainId": 10,
+      "name": "Optimism",
+      "icon": "https://media.socket.tech/networks/optimism.svg",
+      "currency": {
+        "address": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "name": "Ether",
+        "symbol": "ETH",
+        "decimals": 18,
+        "icon": "https://media.socket.tech/networks/ethereum.svg",
+        "minNativeCurrencyForGas": "900000000000000"
+      },
+      "explorers": ["https://optimistic.etherscan.io"],
+      "sendingEnabled": true,
+      "receivingEnabled": true,
+      "isAutoEnabled": true,
+      "isManualEnabled": true,
+      "dexes": ["rainbow", "zeroxv2", "oneinch", "uniswapV3", "openocean", "kyberswap"],
+      "bridges": ["across", "mayan", "symbiosis", "celer", "synapse", "stargate-v2", "cctp-v2"]
+    }
+  ]
+}
+```

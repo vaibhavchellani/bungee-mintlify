@@ -1,0 +1,120 @@
+---
+title: Build Transaction
+description: Build transaction data for Bungee Manual mode
+api: GET /api/v1/bungee/build-tx
+---
+
+# Build Transaction
+
+Build transaction data for a selected manual route. Use this for Bungee Manual mode where you execute the transaction yourself.
+
+## Endpoint
+
+```
+GET /api/v1/bungee/build-tx
+```
+
+## Query Parameters
+
+<ParamField query="quoteId" type="string" required>
+  The quote ID from the quote response
+</ParamField>
+
+## Response
+
+<ResponseField name="success" type="boolean">
+  Flag indicating whether the request was successful
+</ResponseField>
+
+<ResponseField name="result" type="object">
+  Transaction build data
+
+  <Expandable title="Result properties">
+    <ResponseField name="userOp" type="string">
+      Type of user operation: `"tx"` for standard transaction
+    </ResponseField>
+    <ResponseField name="txData" type="object">
+      Transaction data to execute
+      <Expandable title="txData properties">
+        <ResponseField name="data" type="string">
+          Transaction calldata
+        </ResponseField>
+        <ResponseField name="to" type="string">
+          Contract address to send transaction to
+        </ResponseField>
+        <ResponseField name="chainId" type="number">
+          Network ID
+        </ResponseField>
+        <ResponseField name="value" type="string">
+          Transaction value in wei
+        </ResponseField>
+      </Expandable>
+    </ResponseField>
+    <ResponseField name="approvalData" type="object">
+      Token approval data if required, null otherwise
+      <Expandable title="approvalData properties">
+        <ResponseField name="amount" type="string">
+          Minimum approval amount
+        </ResponseField>
+        <ResponseField name="tokenAddress" type="string">
+          Token address to approve
+        </ResponseField>
+        <ResponseField name="spenderAddress" type="string">
+          Address allowed to spend tokens
+        </ResponseField>
+        <ResponseField name="userAddress" type="string">
+          User wallet address
+        </ResponseField>
+      </Expandable>
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+## Example Request
+
+```bash
+curl --location 'https://public-backend.bungee.exchange/api/v1/bungee/build-tx?quoteId=778b5c75-d31d-4fce-9a96-4c99151c5a64'
+```
+
+## Example Response
+
+```json
+{
+  "success": true,
+  "statusCode": 200,
+  "result": {
+    "userOp": "tx",
+    "txData": {
+      "data": "0x0000019f792ebcb9....5509974b0d678e1e3149b02f4",
+      "to": "0x3a23F943181408EAC424116Af7b7790c94Cb97a5",
+      "chainId": 42161,
+      "value": "0"
+    },
+    "approvalData": {
+      "amount": "10000000",
+      "tokenAddress": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+      "spenderAddress": "0x3a23F943181408EAC424116Af7b7790c94Cb97a5",
+      "userAddress": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"
+    }
+  }
+}
+```
+
+## Usage
+
+1. If `approvalData` is not null, first approve the token:
+   ```javascript
+   const tokenContract = new ethers.Contract(approvalData.tokenAddress, ERC20_ABI, signer);
+   await tokenContract.approve(approvalData.spenderAddress, approvalData.amount);
+   ```
+
+2. Execute the transaction:
+   ```javascript
+   const tx = await signer.sendTransaction({
+     to: txData.to,
+     data: txData.data,
+     value: txData.value
+   });
+   ```
+
+3. Track the transaction using the [Status](/bungee-api/api-reference/status) endpoint with the `txHash`.

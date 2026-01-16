@@ -1,0 +1,124 @@
+---
+title: Get Quote
+description: Get pricing information for cross-chain swaps
+api: GET /api/v1/bungee/quote
+---
+
+# Get Quote
+
+Get a quote for a cross-chain swap. Returns pricing information, available routes, and data needed to execute the swap.
+
+## Endpoint
+
+```
+GET /api/v1/bungee/quote
+```
+
+## Query Parameters
+
+<ParamField query="srcChainId" type="number" required>
+  Source chain ID (e.g., `42161` for Arbitrum)
+</ParamField>
+
+<ParamField query="srcToken" type="string" required>
+  Source token address
+</ParamField>
+
+<ParamField query="srcAmount" type="string" required>
+  Amount to swap in wei
+</ParamField>
+
+<ParamField query="dstChainId" type="number" required>
+  Destination chain ID (e.g., `10` for Optimism)
+</ParamField>
+
+<ParamField query="dstToken" type="string" required>
+  Destination token address
+</ParamField>
+
+<ParamField query="senderAddress" type="string" required>
+  Sender wallet address
+</ParamField>
+
+<ParamField query="receiverAddress" type="string" required>
+  Receiver wallet address
+</ParamField>
+
+<ParamField query="mode" type="string" default="auto">
+  Routing mode: `"auto"` or `"manual"`
+</ParamField>
+
+<ParamField query="refuel" type="boolean" default="false">
+  Whether to include gas refuel on destination chain
+</ParamField>
+
+## Response
+
+<ResponseField name="success" type="boolean">
+  Flag indicating whether the request was successful
+</ResponseField>
+
+<ResponseField name="result" type="object">
+  Quote details including routes, pricing, and execution data
+
+  <Expandable title="Result properties">
+    <ResponseField name="quoteId" type="string">
+      Unique quote identifier (required for submit/build-tx)
+    </ResponseField>
+    <ResponseField name="routes" type="array">
+      Available routes with pricing and estimated time
+    </ResponseField>
+    <ResponseField name="request" type="object">
+      Request object to be signed (for Permit2 flow)
+    </ResponseField>
+    <ResponseField name="permitData" type="object">
+      Permit2 signature data
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+## Example Request
+
+```bash
+curl --location 'https://public-backend.bungee.exchange/api/v1/bungee/quote?srcChainId=42161&srcToken=0xaf88d065e77c8cC2239327C5EDb3A432268e5831&srcAmount=10000000&dstChainId=10&dstToken=0x0b2c639c533813f4aa9d7837caf62653d097ff85&senderAddress=0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045&receiverAddress=0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045&mode=auto'
+```
+
+## Example Response
+
+```json
+{
+  "success": true,
+  "statusCode": 200,
+  "result": {
+    "quoteId": "778b5c75-d31d-4fce-9a96-4c99151c5a64",
+    "routes": [
+      {
+        "name": "bungee-protocol",
+        "logoURI": "https://www.socketscan.io/new-bungee-icon.svg",
+        "estimatedTime": 60,
+        "outputAmount": "9893610",
+        "outputValueUsd": 9.89
+      }
+    ],
+    "request": {
+      "basicReq": {
+        "originChainId": 42161,
+        "destinationChainId": 10,
+        "inputToken": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+        "inputAmount": "10000000",
+        "outputToken": "0x0b2c639c533813f4aa9d7837caf62653d097ff85",
+        "minOutputAmount": "9893610"
+      }
+    },
+    "permitData": {
+      "domain": { ... },
+      "types": { ... },
+      "values": { ... }
+    }
+  }
+}
+```
+
+<Info>
+The `quoteId` is required when calling the [Submit](/bungee-api/api-reference/submit) or [Build Transaction](/bungee-api/api-reference/build-tx) endpoints.
+</Info>

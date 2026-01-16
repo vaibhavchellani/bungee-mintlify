@@ -1,0 +1,141 @@
+---
+title: Submit Request
+description: Submit a signed Bungee Auto request for execution
+api: POST /api/v1/bungee/submit
+---
+
+# Submit Request
+
+Submit a signed Permit2 request for execution. Used for Bungee Auto ERC20 swaps.
+
+## Endpoint
+
+```
+POST /api/v1/bungee/submit
+```
+
+## Request Body
+
+<ParamField body="request" type="object" required>
+  The request object from the quote response
+</ParamField>
+
+<ParamField body="userSignature" type="string" required>
+  User's EIP-712 signature of the Permit2 data
+</ParamField>
+
+<ParamField body="requestType" type="string" required>
+  Request type: `"SINGLE_OUTPUT_REQUEST"` (cross-chain) or `"SWAP_REQUEST"` (same-chain)
+</ParamField>
+
+<ParamField body="quoteId" type="string">
+  Quote ID from the quote response
+</ParamField>
+
+## Response
+
+<ResponseField name="success" type="boolean">
+  Flag indicating whether the request was successful
+</ResponseField>
+
+<ResponseField name="result" type="object">
+  Submitted request details
+
+  <Expandable title="Result properties">
+    <ResponseField name="requestHash" type="string">
+      Unique request hash for tracking
+    </ResponseField>
+    <ResponseField name="status" type="string">
+      Current status: `PENDING`, `ASSIGNED`, `EXTRACTED`, `FULFILLED`, `SETTLED`, `EXPIRED`, `CANCELLED`, `REFUNDED`
+    </ResponseField>
+    <ResponseField name="inputTokens" type="array">
+      Input token details
+    </ResponseField>
+    <ResponseField name="outputTokens" type="array">
+      Output token details with min/promised amounts
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+## Example Request
+
+```bash
+curl --location 'https://public-backend.bungee.exchange/api/v1/bungee/submit' \
+--header 'Content-Type: application/json' \
+--data '{
+  "request": {
+    "basicReq": {
+      "originChainId": 42161,
+      "destinationChainId": 10,
+      "deadline": 2060163137,
+      "nonce": "1744389040",
+      "sender": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "receiver": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "delegate": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "bungeeGateway": "0xcdea28ee7bd5bf7710b294d9391e1b6a318d809a",
+      "switchboardId": 1,
+      "inputToken": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+      "inputAmount": "10000000",
+      "outputToken": "0x0b2c639c533813f4aa9d7837caf62653d097ff85",
+      "minOutputAmount": "9893610",
+      "refuelAmount": "0"
+    },
+    "swapOutputToken": "0x0000000000000000000000000000000000000000",
+    "minSwapOutput": "0",
+    "metadata": "0x0000000000000000000000000000000000000000000000000000000000042069",
+    "affiliateFees": "0x",
+    "minDestGas": "0",
+    "destinationPayload": "0x",
+    "exclusiveTransmitter": "0x0000000000000000000000000000000000000000"
+  },
+  "userSignature": "0xcde35e56adce0e0e1db5527047796b4d4fc7e31bc0482eca28602a0e3ff60a361b45dae96418296b8479bbdf6b1a15c2a137ee74a47fb0c692b9a2cb629266a41b",
+  "requestType": "SINGLE_OUTPUT_REQUEST",
+  "quoteId": "889600e36fd5121ff1d94d6c49ce306a"
+}'
+```
+
+## Example Response
+
+```json
+{
+  "success": true,
+  "statusCode": 200,
+  "result": {
+    "requestHash": "0x72e9af4b1cb5241aca7c2bc7bd3b3c96fc89cf1c2d11fc3918d88c17df0245ed",
+    "status": "PENDING",
+    "statusCode": 0,
+    "inputTokens": [
+      {
+        "token": {
+          "chainId": 42161,
+          "address": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+          "name": "USD Coin",
+          "symbol": "USDC",
+          "decimals": 6
+        },
+        "amount": "10000000",
+        "priceInUsd": 1,
+        "valueInUsd": 10
+      }
+    ],
+    "outputTokens": [
+      {
+        "token": {
+          "chainId": 10,
+          "address": "0x0b2c639c533813f4aa9d7837caf62653d097ff85",
+          "name": "USD Coin",
+          "symbol": "USDC",
+          "decimals": 6
+        },
+        "minAmountOut": "9855420",
+        "promisedAmount": "9893610",
+        "priceInUsd": 1
+      }
+    ]
+  }
+}
+```
+
+<Info>
+Use the `requestHash` with the [Status](/bungee-api/api-reference/status) endpoint to track the request progress.
+</Info>
