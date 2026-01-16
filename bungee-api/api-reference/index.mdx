@@ -1,0 +1,114 @@
+---
+title: API Reference
+description: Complete API reference for Bungee protocol
+---
+
+# API Reference
+
+The Bungee API provides comprehensive endpoints for cross-chain swaps and transfers. This reference covers all available endpoints, their parameters, and response formats.
+
+## Base URL
+
+```
+https://public-backend.bungee.exchange
+```
+
+## Authentication
+
+The Bungee API is open and does not require authentication for most endpoints. However, for production usage and higher rate limits, we recommend requesting a dedicated API key.
+
+To request API access, reach out to us on [Discord](https://discord.gg/DrvfYq6fvc).
+
+## OpenAPI Specification
+
+The complete OpenAPI specification is available at:
+
+```
+https://public-backend.bungee.exchange/swagger-json
+```
+
+You can use this spec with tools like Postman or Swagger UI to explore the API interactively.
+
+## Core Endpoints
+
+### Quote
+
+**GET** `/api/v1/bungee/quote`
+
+Get a quote for a cross-chain swap. Returns pricing information, available routes, and transaction data.
+
+### Submit
+
+**POST** `/api/v1/bungee/submit`
+
+Submit a signed Permit2 request for execution (Bungee Auto ERC20 only).
+
+### Build Transaction
+
+**GET** `/api/v1/bungee/build-tx`
+
+Build transaction data for a selected manual route.
+
+### Status
+
+**GET** `/api/v1/bungee/status`
+
+Check the status of a submitted request or transaction.
+
+## Token Endpoints
+
+### Token List
+
+**GET** `/api/v1/tokens/list`
+
+Get a list of available tokens, optionally filtered by chain.
+
+### Token Search
+
+**GET** `/api/v1/tokens/search`
+
+Search for a specific token by address, name, or symbol.
+
+## Response Format
+
+All API responses follow a consistent format:
+
+```json
+{
+  "success": true,
+  "result": { ... }
+}
+```
+
+Error responses include:
+
+```json
+{
+  "success": false,
+  "statusCode": 400,
+  "message": "Error description"
+}
+```
+
+## Rate Limits
+
+The public API has rate limits to ensure fair usage. For higher limits, request a dedicated API key.
+
+## Integration Guides
+
+For step-by-step integration instructions, see our [Integration Guides](/bungee-api/integration-guides).
+
+<CardGroup cols={2}>
+  <Card title="Auto with Permit2" icon="signature" href="/bungee-api/integration-guides/auto-erc20-permit2">
+    ERC20 swaps with gasless approvals
+  </Card>
+  <Card title="Auto Onchain" icon="file-contract" href="/bungee-api/integration-guides/auto-onchain-requests">
+    Native token and onchain requests
+  </Card>
+  <Card title="Manual Routes" icon="sliders" href="/bungee-api/integration-guides/manual">
+    Manual route selection
+  </Card>
+  <Card title="Check Status" icon="clock" href="/bungee-api/integration-guides/check-status">
+    Monitor request status
+  </Card>
+</CardGroup>

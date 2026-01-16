@@ -1,0 +1,52 @@
+---
+title: Open Liquidity Marketplace (OLM)
+description: Overview of the Open Liquidity Marketplace (OLM) protocol
+---
+
+# Open Liquidity Marketplace (OLM)
+
+## Introduction
+
+The Open Liquidity Marketplace (OLM) is a protocol that enables offchain agents to compete for executing user intents such as swaps and transfers across networks.
+
+Traditional aggregators struggle to keep pace with the explosion of new chains and primitives. OLM solves this by creating an open marketplace where offchain agents are incentivized to rapidly integrate new liquidity sources, while user funds remain secure through onchain smart contracts.
+
+For a complete understanding of OLM, read the [OLM Litepaper](https://www.bungee.exchange/litepaper.pdf).
+
+## How It Works
+
+OLM facilitates order fulfillment in three simple steps:
+
+1. **User Signs Order**: User defines their tokens, chains, and preferences (price, speed, security)
+2. **Auction**: Offchain agents bid to fulfill the order based on user preferences
+3. **Order Execution**: The winning agent executes the order onchain
+
+See the [Request Lifecycle](/overview/routing-methods/bungee-auto/order-lifecycle) for details on how Bungee Auto works in detail.
+
+## Marketplace Participants
+
+Three types of agents compete to fulfill orders:
+
+**Fillers**: Market makers using their active inventory onchain. They receive user funds into an escrow system until the order is fulfilled or expires.
+
+**Solvers**: Routing specialists who stake collateral but don't need active capital. They can optimize routes through any combination of DEXs and bridges.
+
+**Provers**: Entities that leverage integrated proof systems like Circle or OP Interop. These provide high-trust guarantees without requiring capital.
+
+See [Bungee Auto Architecture](/overview/routing-methods/bungee-auto/architecture) for details on how these participants function in Bungee Auto.
+
+## Key Benefits
+
+**Better Swaps**: OLM excels at token swaps across networks without the usual multi-step process or MEV leakage.
+
+**User Choice**: Select trust preferences - prioritize speed for small amounts or security for larger transfers.
+
+**Improved UX**: Pay gas in the token you're swapping, never pay for failed transactions, and enjoy instant transfers with pre-confirmations.
+
+**MEV Protection**: Value that would otherwise go to validators is returned to users.
+
+## Get Involved
+
+Want to be part of the OLM ecosystem? We're looking for fillers, solvers, and provers to help power the next generation of swaps and transfers.
+
+[Fill out our interest form](https://forms.gle/8JzgQrwkp4d8xWF78) and we'll get in touch with you.

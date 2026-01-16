@@ -1,0 +1,100 @@
+<svg width="1200" height="500" viewBox="0 0 1200 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0d0d0d"/>
+      <stop offset="100%" style="stop-color:#1a1a2e"/>
+    </linearGradient>
+    <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#fdb850"/>
+      <stop offset="100%" style="stop-color:#f5a623"/>
+    </linearGradient>
+    <linearGradient id="cardGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1e1e2f"/>
+      <stop offset="100%" style="stop-color:#16161f"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="500" fill="url(#bgGradient)"/>
+
+  <!-- Left Section: Stats -->
+  <text x="80" y="60" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="700" fill="#ffffff">Bungee By the Numbers</text>
+
+  <!-- Stat Card 1 -->
+  <rect x="60" y="90" width="420" height="100" rx="16" fill="url(#cardGradient)" stroke="url(#goldGradient)" stroke-width="2"/>
+  <text x="100" y="158" font-family="Inter, system-ui, sans-serif" font-size="52" font-weight="800" fill="url(#goldGradient)" filter="url(#glow)">8M+</text>
+  <text x="260" y="140" font-family="Inter, system-ui, sans-serif" font-size="20" fill="#a0a0a0">Unique</text>
+  <text x="260" y="168" font-family="Inter, system-ui, sans-serif" font-size="20" fill="#a0a0a0">Addresses</text>
+
+  <!-- Stat Card 2 -->
+  <rect x="60" y="210" width="420" height="100" rx="16" fill="url(#cardGradient)" stroke="url(#goldGradient)" stroke-width="2"/>
+  <text x="100" y="278" font-family="Inter, system-ui, sans-serif" font-size="52" font-weight="800" fill="url(#goldGradient)" filter="url(#glow)">$50B+</text>
+  <text x="310" y="260" font-family="Inter, system-ui, sans-serif" font-size="20" fill="#a0a0a0">Total</text>
+  <text x="310" y="288" font-family="Inter, system-ui, sans-serif" font-size="20" fill="#a0a0a0">Volume</text>
+
+  <!-- Stat Card 3 -->
+  <rect x="60" y="330" width="420" height="100" rx="16" fill="url(#cardGradient)" stroke="url(#goldGradient)" stroke-width="2"/>
+  <text x="100" y="398" font-family="Inter, system-ui, sans-serif" font-size="52" font-weight="800" fill="url(#goldGradient)" filter="url(#glow)">60+</text>
+  <text x="240" y="380" font-family="Inter, system-ui, sans-serif" font-size="20" fill="#a0a0a0">Chains</text>
+  <text x="240" y="408" font-family="Inter, system-ui, sans-serif" font-size="20" fill="#a0a0a0">Connected</text>
+
+  <!-- Right Section: Trusted By -->
+  <text x="620" y="60" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="700" fill="#ffffff">Trusted By Leading Protocols</text>
+
+  <!-- Wallets Section -->
+  <text x="620" y="110" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="600" fill="url(#goldGradient)">WALLETS</text>
+
+  <!-- Wallet logos row 1 -->
+  <rect x="620" y="130" width="160" height="50" rx="10" fill="#1e1e2f"/>
+  <text x="700" y="162" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="600" fill="#ffffff" text-anchor="middle">Coinbase</text>
+
+  <rect x="800" y="130" width="160" height="50" rx="10" fill="#1e1e2f"/>
+  <text x="880" y="162" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="600" fill="#ffffff" text-anchor="middle">MetaMask</text>
+
+  <rect x="980" y="130" width="160" height="50" rx="10" fill="#1e1e2f"/>
+  <text x="1060" y="162" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="600" fill="#ffffff" text-anchor="middle">Rabby Wallet</text>
+
+  <!-- Wallet logos row 2 -->
+  <rect x="620" y="195" width="160" height="50" rx="10" fill="#1e1e2f"/>
+  <text x="700" y="227" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="600" fill="#ffffff" text-anchor="middle">Rainbow</text>
+
+  <rect x="800" y="195" width="160" height="50" rx="10" fill="#1e1e2f"/>
+  <text x="880" y="227" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="600" fill="#ffffff" text-anchor="middle">Zerion</text>
+
+  <rect x="980" y="195" width="160" height="50" rx="10" fill="#1e1e2f"/>
+  <text x="1060" y="227" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="600" fill="#ffffff" text-anchor="middle">Safe</text>
+
+  <!-- dApps Section -->
+  <text x="620" y="290" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="600" fill="url(#goldGradient)">DAPPS</text>
+
+  <!-- dApp logos row 1 -->
+  <rect x="620" y="310" width="160" height="50" rx="10" fill="#1e1e2f"/>
+  <text x="700" y="342" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="600" fill="#ffffff" text-anchor="middle">Synthetix</text>
+
+  <rect x="800" y="310" width="160" height="50" rx="10" fill="#1e1e2f"/>
+  <text x="880" y="342" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="600" fill="#ffffff" text-anchor="middle">Polymarket</text>
+
+  <rect x="980" y="310" width="160" height="50" rx="10" fill="#1e1e2f"/>
+  <text x="1060" y="342" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="600" fill="#ffffff" text-anchor="middle">OpenSea</text>
+
+  <!-- dApp logos row 2 -->
+  <rect x="620" y="375" width="160" height="50" rx="10" fill="#1e1e2f"/>
+  <text x="700" y="407" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="600" fill="#ffffff" text-anchor="middle">Zapper</text>
+
+  <rect x="800" y="375" width="160" height="50" rx="10" fill="#1e1e2f"/>
+  <text x="880" y="407" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="600" fill="#ffffff" text-anchor="middle">Polynomial</text>
+
+  <rect x="980" y="375" width="160" height="50" rx="10" fill="#1e1e2f"/>
+  <text x="1060" y="407" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="600" fill="#ffffff" text-anchor="middle">Brahma Fi</text>
+
+  <!-- Footer text -->
+  <text x="850" y="465" font-family="Inter, system-ui, sans-serif" font-size="16" fill="#666666" text-anchor="middle">and many more...</text>
+
+</svg>

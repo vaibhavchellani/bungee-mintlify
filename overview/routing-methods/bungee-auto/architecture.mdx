@@ -1,0 +1,32 @@
+---
+title: Architecture
+description: Bungee Protocol architecture and market participants
+---
+
+# Architecture
+
+Bungee Protocol is designed as a marketplace where offchain actors compete to fulfill user requests in the most efficient way possible. The protocol consists of both offchain and onchain components that work together to enable secure and efficient request execution.
+
+![Bungee Protocol Architecture](/images/bungee-protocol/architecture.png)
+
+## Protocol Components
+
+- Offchain Components:
+
+  - **Bungee Protocol API**: Handles request submission and quote requests
+  - **Quoting Engine**: Provides price estimates and suggests slippage parameters
+  - **Auction House**: Manages the auction bidding process and transmitter selection
+
+- Onchain Components:
+  - **Bungee Protocol Contracts**: request Placement and, fulfillment, and settlement
+  - **SOCKET Protocol**: Powers the underlying settlement mechanism
+
+## Market Participants
+
+The marketplace brings together different participants who compete to provide the best service to users:
+
+| Role        | Description                                                                                                                                                                                                                 |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Fillers** | Participants with **active capital** across networks:<br/><br/>- Anyone can become a filler<br/>- Use own capital to fulfill requests<br/>- Similar to Bungee Refuel                                                          |
+| **Solvers** | Entities with **passive capital** staked:<br/><br/>- Can route requests through various protocols (i.e. Bridges)<br/>- Bungee holds their stake accountable for request execution<br/>- Flexible in choosing execution pathways |
+| **Provers** | Entities that are **whitelisted** by Bungee:<br/><br/>- No capital required to send user funds<br/>- Bungee holds responsibility for security<br/>- Includes CCTP, native bridges, and other trusted pathways               |

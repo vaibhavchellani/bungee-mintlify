@@ -1,0 +1,109 @@
+---
+title: FAQ
+description: Frequently Asked Questions about Bungee
+---
+
+# Frequently Asked Questions
+
+## General Questions
+
+### What is Bungee?
+
+Bungee is a protocol built on by the SOCKET team that powers seamless swaps within and between any blockchain. With over $20B in volume processed and trusted by major wallets and dApps, Bungee provides efficient, secure, and accessible cross-chain swaps through two routing modes: Auto and Manual.
+
+### Where can I use Bungee?
+
+Bungee Manual Mode is integrated into major wallets and dApps, including:
+
+- [Coinbase Wallet](https://wallet.coinbase.com/)
+- [MetaMask](https://metamask.io/)
+- [Rabby](https://rabby.io/)
+- [Rainbow](https://rainbow.me/)
+
+Additionally, you can try out both routing modes at our official interface:
+
+- **Auto and Manual Modes**: [bungee.exchange](https://bungee.exchange)
+
+## Routing Modes
+
+### What's the difference between Auto Mode and Manual Mode?
+
+- **Auto Mode** automatically selects and executes the best route through a marketplace of competing offchain agents. Users just sign a message with their preferences.
+- **Manual Mode** provides multiple routes for users to choose from, giving control over route selection and execution.
+
+Read more about the modes in [Bungee Routing Modes Comparison](/overview/routing-methods/comparison)
+
+### Where can I learn more about Auto Mode?
+
+Learn more about Auto Mode in [Auto Mode Overview](/overview/routing-methods/bungee-auto)
+
+Additionally you can try out Auto Mode at [bungee.exchange](https://bungee.exchange).
+
+### Where can I learn more about Manual Mode?
+
+Learn more about Manual Mode in [Manual Mode Overview](/overview/routing-methods/bungee-manual)
+
+Additionally you can try out Manual Mode at [bungee.exchange](https://bungee.exchange).
+
+## Integration
+
+### Can I use Bungee Auto or Manual Mode in my App?
+
+Yes, Bungee Auto and Manual Mode are available for integration via APIs. See [Auto Mode Integration](/bungee-api/integration-guides/auto-erc20-permit2) and [Manual Mode Integration](/bungee-api/integration-guides/manual).
+
+The API Endpoints provide both Quotes for Bungee Auto and Routes for Bungee Manual. Bungee Auto is enable by default while Bungee Manual can be enabled via parameter.
+
+### How can I integrate Bungee Manual Mode?
+
+Ready to integrate? Get started with Manual Mode:
+
+1. [Overview Learn about Manual Mode](/overview/routing-methods/bungee-manual)
+2. [Integration Guide](/bungee-api/integration-guides/manual)
+3. [API Reference](/bungee-api/api-reference)
+
+### Is Auto Mode available for integration?
+
+Yes, Bungee Auto is available for integration via APIs. See [Auto Mode Integration](/bungee-api/integration-guides).
+
+### I have a Application, can I just add Bungee Auto Mode to it?
+
+Yes, we are currently working on Bungee Lite, a component that allows you to use Auto Mode in your App. More information coming soon.
+
+## Technical Questions
+
+### How does Auto Mode work?
+
+Auto Mode uses an request-based execution system with offchain signatures. For each swap, the following steps occur:
+
+1. Get a quote for price estimation
+2. Create and sign an request with your preferences
+3. Offchain agents compete to execute your request
+4. The winning agent executes the swap
+5. The transaction is settled and verified
+
+Read more about Auto Mode in [Auto Mode Overview](/overview/routing-methods/bungee-auto) or learn more about the order lifecycle in [Order Lifecycle](/overview/routing-methods/bungee-auto/order-lifecycle).
+
+### Who are the offchain agents in Auto Mode?
+
+Auto Mode has three types of agents:
+
+- **Fillers**: Have active capital across networks and fulfill requests
+- **Solvers**: Use passive staked capital to find and execute optimal routes
+- **Provers**: Whitelisted by BungeeDAO for secure native bridge integrations
+
+Read more about the architecture in [Architecture](/overview/routing-methods/bungee-auto/architecture).
+
+### What happens if a swap fails?
+
+Both modes have protection mechanisms:
+
+- **Auto Mode**: Requests have timeouts and slippage protection. If execution fails, your funds remain safe in the source chain.
+- **Manual Mode**: Transactions are atomic, meaning they either complete successfully or revert entirely.
+
+## Support
+
+### Where can I get help?
+
+- Discord Community: [Join our Discord](https://discord.com/invite/DrvfYq6fvc)
+- Twitter Updates: [@BungeeExchange](https://twitter.com/BungeeExchange)
+- Support: [Contact our support team directly via website](https://bungee.exchange)

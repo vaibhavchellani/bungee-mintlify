@@ -1,0 +1,63 @@
+---
+title: What is Bungee Auto
+description: Automated cross-chain swaps with optimal routing powered by Bungee Protocol
+---
+
+## Overview
+
+Bungee Auto is powered by Bungee Protocol, a marketplace connecting users and [offchain agents](/overview/routing-methods/bungee-auto/architecture). Users [submit requests](/overview/routing-methods/bungee-auto/order-lifecycle) for swaps while offchain agents compete to execute these requests efficiently, enabling swaps into any token on any chain in a fully abstracted manner.
+
+Read more about the protocol architecture and see a comparison between Bungee Auto and Bungee Manual in [Architecture](/overview/routing-methods/bungee-auto/architecture) and [Comparison](/overview/routing-methods/comparison) respectively.
+
+![Auto Mode](/images/bungee-protocol/automode.png)
+
+## Key Features
+
+- **Just Swap**: Simple token swaps across chains with intuitive DEX-like interface.
+
+- **Gasless Experience**: No gas tokens needed on source chain, just sign with [Permit2](/overview/routing-methods/permit2).
+
+- **Fast Settlement**: Requests execute within seconds with real-time status updates.
+
+- **Best Price Execution**: Multiple offchain agents compete through automated auctions to provide the best rates across all liquidity sources.
+
+- **Execute Post Request Actions**: Integrate with Bungee Protocol to execute your own actions on destination chain after swap.
+
+- **Wide Chain Support**: Available on [multiple chains](/overview/chain-support) with more being added regularly.
+
+## How It Works
+
+The protocol consists of two main components:
+
+1. **Offchain Infrastructure:** API, quoting engine, and auction house
+2. **Onchain Infrastructure:** Smart contracts for execution, fulfillment, and settlement
+
+Read more in [Architecture](/overview/routing-methods/bungee-auto/architecture).
+
+Requests flow through the following stages:
+
+1. **Get a Quote**: Protocol analyzes routes and returns pricing
+2. **Create Request**: Sign a message with your preferences
+3. **Auction**: offchain agents bid to execute your request
+4. **Extraction**: Winner locks your tokens in a contract
+5. **Fulfillment**: Performs your action on destination chain
+6. **Settlement**: Settles transaction and unlocks payment on source chain
+
+Read more in [Request Lifecycle](/overview/routing-methods/bungee-auto/order-lifecycle).
+
+## Continue Reading
+
+<CardGroup cols={2}>
+  <Card title="Overview" icon="circle-info" href="/bungee-api">
+    Learn how Bungee Auto works
+  </Card>
+  <Card title="Order Lifecycle" icon="arrows-spin" href="/overview/routing-methods/bungee-auto/order-lifecycle">
+    How orders flow through the system
+  </Card>
+  <Card title="Architecture" icon="sitemap" href="/overview/routing-methods/bungee-auto/architecture">
+    Understand how Bungee Auto works
+  </Card>
+  <Card title="Permit2" icon="signature" href="/overview/routing-methods/permit2">
+    How Bungee enables gasless swaps
+  </Card>
+</CardGroup>

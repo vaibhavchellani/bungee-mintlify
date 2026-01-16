@@ -1,0 +1,52 @@
+---
+title: Bungee Lite
+description: Embed Bungee swaps and bridging in your React app
+---
+
+Bungee Lite is a powerful React widget that enables seamless token swaps and bridging across multiple blockchains. It can be quickly integrated into any modern web app, giving your users the full bridging UX from [bungee.exchange](https://bungee.exchange/).
+
+<Tip>
+Bungee Lite can be integrated quickly to add swaps and bridging features to any web app.
+</Tip>
+
+## Why Use Bungee Lite?
+
+- Swaps & bridging in one component
+- Customizable appearance & configuration
+- Integrates easily with wallet connection solutions
+- Fully open-source & up-to-date on [npm](https://www.npmjs.com/package/@socket.tech/bungee)
+
+## Quick Integration Guide
+
+<Info>
+For the full implementation details, advanced usage, and examples—including configuration, theming, and customization options—always refer to the [npm README](https://www.npmjs.com/package/@socket.tech/bungee).
+</Info>
+
+### 1. Install the package
+
+```bash
+npm install @socket.tech/bungee
+```
+
+### 2. Basic Usage
+
+```jsx
+import { Bungee, type BungeeConfig } from "@socket.tech/bungee";
+
+const config: BungeeConfig = {
+  apiKey: "your-api-key-here",
+};
+
+export default function App() {
+  return <Bungee config={config} />;
+}
+```
+
+## More Resources & Support
+
+Refer to the package README for comprehensive integration guidance:
+- Installation steps and peer dependencies
+- Importing and usage in your React app
+- Theming and configuration options
+- Event and imperative APIs
+- TypeScript types & advanced customization

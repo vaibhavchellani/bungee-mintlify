@@ -1,0 +1,131 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "name": "Bungee Docs",
+  "logo": {
+    "dark": "/images/bungee-logo-darkmode.svg",
+    "light": "/images/bungee-logo-lightmode.svg"
+  },
+  "favicon": "/images/favicon.png",
+  "colors": {
+    "primary": "#fdb850",
+    "light": "#fdb850",
+    "dark": "#fdb850"
+  },
+  "theme": "mint",
+  "modeToggle": {
+    "default": "dark"
+  },
+  "topbarLinks": [
+    {
+      "name": "Discord",
+      "url": "https://discord.gg/DrvfYq6fvc"
+    }
+  ],
+  "topbarCtaButton": {
+    "name": "Get API Access",
+    "url": "/bungee-api/api-reference"
+  },
+  "anchors": [
+    {
+      "name": "GitHub",
+      "icon": "github",
+      "url": "https://github.com/SocketDotTech"
+    },
+    {
+      "name": "Discord",
+      "icon": "discord",
+      "url": "https://discord.gg/DrvfYq6fvc"
+    }
+  ],
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Overview",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": [
+              "overview/what-is-bungee",
+              "overview/poweredSocket",
+              "overview/open-liquidity-marketplace"
+            ]
+          },
+          {
+            "group": "Routing Methods",
+            "pages": [
+              "overview/routing-methods/comparison",
+              "overview/routing-methods/bungee-auto/index",
+              "overview/routing-methods/bungee-auto/architecture",
+              "overview/routing-methods/bungee-auto/order-lifecycle",
+              "overview/routing-methods/bungee-manual",
+              "overview/routing-methods/permit2"
+            ]
+          },
+          {
+            "group": "Features",
+            "pages": [
+              "overview/chain-support",
+              "overview/refuel",
+              "overview/fees-monetization",
+              "overview/faq"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Integrate Bungee",
+        "groups": [
+          {
+            "group": "Introduction",
+            "pages": [
+              "bungee-api/integration-introduction",
+              "bungee-api/bungee-link",
+              "bungee-api/bungee-lite"
+            ]
+          },
+          {
+            "group": "Integration Guides",
+            "pages": [
+              "bungee-api/integration-guides/index",
+              "bungee-api/integration-guides/auto-onchain-requests",
+              "bungee-api/integration-guides/auto-erc20-permit2",
+              "bungee-api/integration-guides/manual",
+              "bungee-api/integration-guides/check-status"
+            ]
+          },
+          {
+            "group": "Additional Guides",
+            "pages": [
+              "bungee-api/integration-guides/additional-guides/token-endpoints",
+              "bungee-api/integration-guides/additional-guides/destination-payload",
+              "bungee-api/integration-guides/additional-guides/charging-fees",
+              "bungee-api/integration-guides/additional-guides/build-requests-onchain",
+              "bungee-api/integration-guides/additional-guides/solana-on-bungee",
+              "bungee-api/integration-guides/additional-guides/tron-on-bungee"
+            ]
+          },
+          {
+            "group": "API Reference",
+            "pages": [
+              "bungee-api/api-reference/index"
+            ]
+          },
+          {
+            "group": "Resources",
+            "pages": [
+              "bungee-api/contract-addresses"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "footerSocials": {
+    "discord": "https://discord.gg/zfKJR8yWaH",
+    "twitter": "https://twitter.com/bungeeexchange",
+    "github": "https://github.com/SocketDotTech"
+  },
+  "feedback": {
+    "thumbsRating": true
+  }
+}

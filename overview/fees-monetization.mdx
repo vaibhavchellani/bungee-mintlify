@@ -1,0 +1,39 @@
+---
+title: Fees & Monetization
+description: Understanding Bungee fees and monetization options for integrators
+---
+
+# Bungee Fees
+
+Bungee is free to use for integrations and users alike.
+
+**For users,** Bungee does not charge any additional fees. For Bungee Auto, all onchain execution costs are covered within the quoted fees. When transactions are routed via other protocols, Bungee does not add any markup or hidden fees to the transaction.
+
+**For integrators,** Bungee does not charge a fee for using the API. However, integrations are free to implement fee charging for their own services. If you plan to implement fee charging, please [request API access](/bungee-api/api-reference) first.
+
+## Implementing Fee Charging
+
+If you plan to implement fee charging in your integration, please follow these steps:
+
+1. [Request API access](/bungee-api/api-reference) to ensure reliable service for your users
+
+2. Review the [Charging Fees Guide](/bungee-api/integration-guides/additional-guides/charging-fees) for technical implementation details
+
+3. Understand the fee parameters in the Quote API Reference
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Charging Fees Guide" icon="coins" href="/bungee-api/integration-guides/additional-guides/charging-fees">
+    Technical implementation of fee charging
+  </Card>
+  <Card title="API Keys" icon="key" href="/bungee-api/api-reference">
+    Request API access for production use
+  </Card>
+  <Card title="Auto Integration" icon="bolt" href="/bungee-api/integration-guides/auto-erc20-permit2">
+    Integrate Bungee Auto with fee charging
+  </Card>
+  <Card title="Manual Integration" icon="sliders" href="/bungee-api/integration-guides/manual">
+    Integrate Bungee Manual with fee charging
+  </Card>
+</CardGroup>

@@ -1,0 +1,63 @@
+---
+title: Chain Support
+description: Supported chains for Bungee Auto and Bungee Manual
+---
+
+# Chain Support
+
+Bungee supports a wide range of blockchain networks for cross-chain swaps. The supported chains differ between Bungee Auto and Bungee Manual modes.
+
+## Bungee Auto Supported Chains
+
+Bungee Auto currently supports the following major chains:
+
+<AccordionGroup>
+  <Accordion title="EVM Chains">
+    | Chain | Chain ID |
+    |-------|----------|
+    | Ethereum | 1 |
+    | Arbitrum | 42161 |
+    | Optimism | 10 |
+    | Polygon | 137 |
+    | Base | 8453 |
+    | Avalanche | 43114 |
+    | BNB Chain | 56 |
+    | Linea | 59144 |
+    | Scroll | 534352 |
+    | zkSync Era | 324 |
+    | Mantle | 5000 |
+    | Gnosis | 100 |
+    | Fantom | 250 |
+    | Blast | 81457 |
+    | Mode | 34443 |
+  </Accordion>
+
+  <Accordion title="Non-EVM Chains">
+    | Chain | Details |
+    |-------|---------|
+    | Solana | See [Solana on Bungee](/bungee-api/integration-guides/additional-guides/solana-on-bungee) |
+    | Tron | See [Tron on Bungee](/bungee-api/integration-guides/additional-guides/tron-on-bungee) |
+  </Accordion>
+</AccordionGroup>
+
+## Bungee Manual Supported Chains
+
+Bungee Manual supports a broader range of chains through its integrated bridges. For a complete list of supported chains in Manual mode, check the API response from the supported chains endpoint.
+
+## Contract Addresses
+
+For contract addresses on each supported chain, see the [Contract Addresses](/bungee-api/contract-addresses) page.
+
+## Checking Chain Support Programmatically
+
+You can check which chains are supported by calling the supported chains API endpoint:
+
+```bash
+curl -X GET "https://public-backend.bungee.exchange/v1/supported-chains"
+```
+
+This will return the full list of supported chains with their chain IDs and configuration details.
+
+## Adding New Chain Support
+
+If you need support for a chain that is not currently listed, please reach out to us on [Discord](https://discord.gg/DrvfYq6fvc).

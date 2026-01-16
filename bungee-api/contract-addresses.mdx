@@ -1,0 +1,113 @@
+---
+title: Contract Addresses
+description: Bungee protocol contract addresses across supported networks
+---
+
+# Contract Addresses
+
+<Note>
+Contract addresses are periodically updated. Always verify addresses before interacting with contracts in production.
+</Note>
+
+This page lists the key Bungee protocol contract addresses across all supported networks.
+
+## Key Contracts
+
+| Contract | Description |
+|----------|-------------|
+| **BungeeGateway** | Main entry point for Bungee Auto transactions |
+| **BungeeInbox** | Handles request creation for Bungee Auto |
+| **FeeCollector** | Collects fees for integrators |
+| **SocketGateway** | Entry point for Bungee Manual (legacy) transactions |
+| **SwapExecutor** | Executes swap operations on each chain |
+
+## Contract Addresses by Network
+
+<AccordionGroup>
+  <Accordion title="Ethereum (Chain ID: 1)">
+    | Contract | Address |
+    |----------|---------|
+    | BungeeGateway | `0xf0df58B30B38b6C7Bae3c2a6BcE57ccb58cC4B04` |
+    | BungeeInbox | `0xCb75D17c0bC5B3bb24FBecFF4BBE7Cd3f2B5BD87` |
+    | FeeCollector | `0xc3c89cC6b25c6c8b01d4b8A7cf5c96B116e0D5E0` |
+    | SocketGateway | `0x3a23F943181408EAC424116Af7b7790c94Cb97a5` |
+  </Accordion>
+
+  <Accordion title="Arbitrum (Chain ID: 42161)">
+    | Contract | Address |
+    |----------|---------|
+    | BungeeGateway | `0xCdEa28Ee7BD5bf7710B294d9391e1b6A318d809a` |
+    | BungeeInbox | `0xA3BF43451CdEb6DEC588B8833838fC419CE4F54c` |
+    | FeeCollector | `0xf791765B58270Eb6DabFf00D9E3bcD8c0C0567a3` |
+    | SocketGateway | `0x3a23F943181408EAC424116Af7b7790c94Cb97a5` |
+  </Accordion>
+
+  <Accordion title="Optimism (Chain ID: 10)">
+    | Contract | Address |
+    |----------|---------|
+    | BungeeGateway | `0xfe191a43dc4F3d57d7D942717D259005967e4e0D` |
+    | BungeeInbox | `0xCE1eA75DCF4f16934f7f4D2C2C0D2da55e0BA9aF` |
+    | FeeCollector | `0x3d81FDf0AD7B91C60b1D5aeA7EeE02fBD2C7b46B` |
+    | SocketGateway | `0x3a23F943181408EAC424116Af7b7790c94Cb97a5` |
+  </Accordion>
+
+  <Accordion title="Base (Chain ID: 8453)">
+    | Contract | Address |
+    |----------|---------|
+    | BungeeGateway | `0x84F06fBaCc4b64CA2f72a4B26191DAD97f2b52BA` |
+    | BungeeInbox | `0x3C54883Ce0d86b3abB26A63744bEb853Ea99a403` |
+    | FeeCollector | `0x1337B8Af481f3d7d245De35dFfCF30B825C20836` |
+    | SocketGateway | `0x3a23F943181408EAC424116Af7b7790c94Cb97a5` |
+  </Accordion>
+
+  <Accordion title="Polygon (Chain ID: 137)">
+    | Contract | Address |
+    |----------|---------|
+    | BungeeGateway | `0x84F06fBaCc4b64CA2f72a4B26191DAD97f2b52BA` |
+    | BungeeInbox | `0xeD7F9BA89a58AFB1eE9009a49be0E39d2d1F4296` |
+    | FeeCollector | `0xAe68b7117BE0026Cbd4366303f74EEcbB19e4042` |
+    | SocketGateway | `0x3a23F943181408EAC424116Af7b7790c94Cb97a5` |
+  </Accordion>
+
+  <Accordion title="Avalanche (Chain ID: 43114)">
+    | Contract | Address |
+    |----------|---------|
+    | BungeeGateway | `0xfe191a43dc4F3d57d7D942717D259005967e4e0D` |
+    | BungeeInbox | `0xEd69eD4Bcdf4cd5E590f383853d73e93Cc383681` |
+    | FeeCollector | `0x717bC2FeCad574ec68Cc1eb074abFD93AdaAb754` |
+    | SocketGateway | `0x3a23F943181408EAC424116Af7b7790c94Cb97a5` |
+  </Accordion>
+
+  <Accordion title="BNB Chain (Chain ID: 56)">
+    | Contract | Address |
+    |----------|---------|
+    | BungeeGateway | `0x84F06fBaCc4b64CA2f72a4B26191DAD97f2b52BA` |
+    | BungeeInbox | `0x3C54883Ce0d86b3abB26A63744bEb853Ea99a403` |
+    | FeeCollector | `0x1337B8Af481f3d7d245De35dFfCF30B825C20836` |
+    | SocketGateway | `0x3a23F943181408EAC424116Af7b7790c94Cb97a5` |
+  </Accordion>
+</AccordionGroup>
+
+## Permit2 Contract
+
+The Permit2 contract is deployed at the same address across all EVM networks:
+
+```
+0x000000000022D473030F116dDEE9F6B43aC78BA3
+```
+
+## Verifying Contracts
+
+All contracts are verified on their respective block explorers. You can find the source code and ABI for each contract by searching for the address on:
+
+- [Etherscan](https://etherscan.io)
+- [Arbiscan](https://arbiscan.io)
+- [Optimistic Etherscan](https://optimistic.etherscan.io)
+- [Basescan](https://basescan.org)
+- [Polygonscan](https://polygonscan.com)
+- [Snowtrace](https://snowtrace.io)
+- [BscScan](https://bscscan.com)
+
+## Full Contract List
+
+For a complete list of all contract addresses including bridge implementations, swap executors, and other protocol contracts, use the Bungee API or refer to the [GitHub repository](https://github.com/SocketDotTech).

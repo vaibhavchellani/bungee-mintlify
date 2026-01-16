@@ -1,0 +1,50 @@
+---
+title: Introduction
+description: Getting started with Bungee API integration
+---
+
+Bungee's unified API makes cross-chain token swaps simple. This page walks you through the integration process and helps you choose the right approach for your app.
+
+## Integration flow
+
+Integrating Bungee Auto involves 4 steps:
+
+1. **Get a quote**: Fetch quote pricing information
+2. **Create a Request**: Prepare the request
+3. **Submit a Request**: Submit the request either via the `submit` endpoint or onchain via the Inbox Contract
+4. **Monitor status**: Track the Request status
+
+And that's it! Bungee Auto will handle the rest. See our [integration guides](/bungee-api/integration-guides) for step-by-step instructions on how to integrate Bungee into your application.
+
+<CardGroup cols={2}>
+  <Card title="Submit requests with Permit2" icon="signature" href="/bungee-api/integration-guides/auto-erc20-permit2">
+    Integrate Bungee with Permit2 for ERC20 tokens
+  </Card>
+  <Card title="Submit requests onchain" icon="file-contract" href="/bungee-api/integration-guides/auto-onchain-requests">
+    Integrate Bungee with the Inbox Contract
+  </Card>
+  <Card title="Manual route selection" icon="sliders" href="/bungee-api/integration-guides/manual">
+    Integrate Bungee Manual for granular control
+  </Card>
+  <Card title="Swap across EVM & Solana" icon="sun" href="/bungee-api/integration-guides/additional-guides/solana-on-bungee">
+    Integrate Bungee to swap across EVM & Solana
+  </Card>
+</CardGroup>
+
+## Link to Bungee
+
+Redirect users to Bungee with chain/tokens for transfers pre-selected. Users can then simply choose a route and start transferring with just a few clicks.
+
+```
+https://bungee.exchange/?fromChainId=1&fromTokenAddress=0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee&toChainId=10&toTokenAddress=0x0b2c639c533813f4aa9d7837caf62653d097ff85
+```
+
+See the [Bungee Link](/bungee-api/bungee-link) documentation for more details and parameters.
+
+## Coming Soon
+
+**Bungee Lite**: A React component that makes it easy to embed Bungee directly into your app with minimal setup.
+
+## Legacy Documentation
+
+Legacy Bungee Manual documentation is [available here](/bungee-legacy) for reference, but we recommend using the new Bungee API for all new integrations.
